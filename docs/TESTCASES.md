@@ -7,7 +7,7 @@ https://docs.google.com/presentation/d/1tyuiuPTn2ePTcr5Tyo18JaIFbmz4xndHv1niackj
 US3: Backend Management - 
 https://docs.google.com/presentation/d/1CJiZYLVZMJPFfC3zKftL_S7Xd5Ixj-rvq69HTXIfzfQ/edit?usp=sharing
 
-US4: {Golden Path description}
+US4: [{Golden Path description}](https://docs.google.com/presentation/d/1TaxKkMv1wy-nuZNXOqwTCs4758n90PVWXXLbM6Cgqwc/edit?usp=sharing)
 
 
 US5: […
