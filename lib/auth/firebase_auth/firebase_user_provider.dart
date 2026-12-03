@@ -7,8 +7,8 @@ import '../base_auth_user_provider.dart';
 
 export '../base_auth_user_provider.dart';
 
-class StudyFlowFirebaseUser extends BaseAuthUser {
-  StudyFlowFirebaseUser(this.user);
+class StudyFlowV2FirebaseUser extends BaseAuthUser {
+  StudyFlowV2FirebaseUser(this.user);
   User? user;
   bool get loggedIn => user != null;
 
@@ -62,17 +62,17 @@ class StudyFlowFirebaseUser extends BaseAuthUser {
   static BaseAuthUser fromUserCredential(UserCredential userCredential) =>
       fromFirebaseUser(userCredential.user);
   static BaseAuthUser fromFirebaseUser(User? user) =>
-      StudyFlowFirebaseUser(user);
+      StudyFlowV2FirebaseUser(user);
 }
 
-Stream<BaseAuthUser> studyFlowFirebaseUserStream() => FirebaseAuth.instance
+Stream<BaseAuthUser> studyFlowV2FirebaseUserStream() => FirebaseAuth.instance
         .authStateChanges()
         .debounce((user) => user == null && !loggedIn
             ? TimerStream(true, const Duration(seconds: 1))
             : Stream.value(user))
         .map<BaseAuthUser>(
       (user) {
-        currentUser = StudyFlowFirebaseUser(user);
+        currentUser = StudyFlowV2FirebaseUser(user);
         unawaited(syncPendingEmailChange(user));
         return currentUser!;
       },

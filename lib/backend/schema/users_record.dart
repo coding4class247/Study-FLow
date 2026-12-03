@@ -3,12 +3,13 @@ import 'dart:async';
 import 'package:collection/collection.dart';
 
 import '/backend/schema/util/firestore_util.dart';
+import '/backend/schema/util/schema_util.dart';
 
 import 'index.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 
-class UserRecord extends FirestoreRecord {
-  UserRecord._(
+class UsersRecord extends FirestoreRecord {
+  UsersRecord._(
     DocumentReference reference,
     Map<String, dynamic> data,
   ) : super(reference, data) {
@@ -55,6 +56,26 @@ class UserRecord extends FirestoreRecord {
   String get majorStudy => _majorStudy ?? '';
   bool hasMajorStudy() => _majorStudy != null;
 
+  // "scheduleWeekDays" field.
+  List<String>? _scheduleWeekDays;
+  List<String> get scheduleWeekDays => _scheduleWeekDays ?? const [];
+  bool hasScheduleWeekDays() => _scheduleWeekDays != null;
+
+  // "scheduleHours" field.
+  List<int>? _scheduleHours;
+  List<int> get scheduleHours => _scheduleHours ?? const [];
+  bool hasScheduleHours() => _scheduleHours != null;
+
+  // "login_count" field.
+  int? _loginCount;
+  int get loginCount => _loginCount ?? 0;
+  bool hasLoginCount() => _loginCount != null;
+
+  // "nps_completed" field.
+  bool? _npsCompleted;
+  bool get npsCompleted => _npsCompleted ?? false;
+  bool hasNpsCompleted() => _npsCompleted != null;
+
   void _initializeFields() {
     _email = snapshotData['email'] as String?;
     _displayName = snapshotData['display_name'] as String?;
@@ -64,41 +85,45 @@ class UserRecord extends FirestoreRecord {
     _phoneNumber = snapshotData['phone_number'] as String?;
     _university = snapshotData['university'] as String?;
     _majorStudy = snapshotData['major_study'] as String?;
+    _scheduleWeekDays = getDataList(snapshotData['scheduleWeekDays']);
+    _scheduleHours = getDataList(snapshotData['scheduleHours']);
+    _loginCount = castToType<int>(snapshotData['login_count']);
+    _npsCompleted = snapshotData['nps_completed'] as bool?;
   }
 
   static CollectionReference get collection =>
-      FirebaseFirestore.instance.collection('User');
+      FirebaseFirestore.instance.collection('Users');
 
-  static Stream<UserRecord> getDocument(DocumentReference ref) =>
-      ref.snapshots().map((s) => UserRecord.fromSnapshot(s));
+  static Stream<UsersRecord> getDocument(DocumentReference ref) =>
+      ref.snapshots().map((s) => UsersRecord.fromSnapshot(s));
 
-  static Future<UserRecord> getDocumentOnce(DocumentReference ref) =>
-      ref.get().then((s) => UserRecord.fromSnapshot(s));
+  static Future<UsersRecord> getDocumentOnce(DocumentReference ref) =>
+      ref.get().then((s) => UsersRecord.fromSnapshot(s));
 
-  static UserRecord fromSnapshot(DocumentSnapshot snapshot) => UserRecord._(
+  static UsersRecord fromSnapshot(DocumentSnapshot snapshot) => UsersRecord._(
         snapshot.reference,
         mapFromFirestore(snapshot.data() as Map<String, dynamic>),
       );
 
-  static UserRecord getDocumentFromData(
+  static UsersRecord getDocumentFromData(
     Map<String, dynamic> data,
     DocumentReference reference,
   ) =>
-      UserRecord._(reference, mapFromFirestore(data));
+      UsersRecord._(reference, mapFromFirestore(data));
 
   @override
   String toString() =>
-      'UserRecord(reference: ${reference.path}, data: $snapshotData)';
+      'UsersRecord(reference: ${reference.path}, data: $snapshotData)';
 
   @override
   int get hashCode => reference.path.hashCode;
 
   @override
   bool operator ==(other) =>
-      other is UserRecord && reference.path == other.reference.path;
+      other is UsersRecord && reference.path == other.reference.path;
 }
 
-Map<String, dynamic> createUserRecordData({
+Map<String, dynamic> createUsersRecordData({
   String? email,
   String? displayName,
   String? photoUrl,
@@ -107,6 +132,8 @@ Map<String, dynamic> createUserRecordData({
   String? phoneNumber,
   String? university,
   String? majorStudy,
+  int? loginCount,
+  bool? npsCompleted,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -118,17 +145,20 @@ Map<String, dynamic> createUserRecordData({
       'phone_number': phoneNumber,
       'university': university,
       'major_study': majorStudy,
+      'login_count': loginCount,
+      'nps_completed': npsCompleted,
     }.withoutNulls,
   );
 
   return firestoreData;
 }
 
-class UserRecordDocumentEquality implements Equality<UserRecord> {
-  const UserRecordDocumentEquality();
+class UsersRecordDocumentEquality implements Equality<UsersRecord> {
+  const UsersRecordDocumentEquality();
 
   @override
-  bool equals(UserRecord? e1, UserRecord? e2) {
+  bool equals(UsersRecord? e1, UsersRecord? e2) {
+    const listEquality = ListEquality();
     return e1?.email == e2?.email &&
         e1?.displayName == e2?.displayName &&
         e1?.photoUrl == e2?.photoUrl &&
@@ -136,11 +166,15 @@ class UserRecordDocumentEquality implements Equality<UserRecord> {
         e1?.createdTime == e2?.createdTime &&
         e1?.phoneNumber == e2?.phoneNumber &&
         e1?.university == e2?.university &&
-        e1?.majorStudy == e2?.majorStudy;
+        e1?.majorStudy == e2?.majorStudy &&
+        listEquality.equals(e1?.scheduleWeekDays, e2?.scheduleWeekDays) &&
+        listEquality.equals(e1?.scheduleHours, e2?.scheduleHours) &&
+        e1?.loginCount == e2?.loginCount &&
+        e1?.npsCompleted == e2?.npsCompleted;
   }
 
   @override
-  int hash(UserRecord? e) => const ListEquality().hash([
+  int hash(UsersRecord? e) => const ListEquality().hash([
         e?.email,
         e?.displayName,
         e?.photoUrl,
@@ -148,9 +182,13 @@ class UserRecordDocumentEquality implements Equality<UserRecord> {
         e?.createdTime,
         e?.phoneNumber,
         e?.university,
-        e?.majorStudy
+        e?.majorStudy,
+        const ListEquality().hash(e?.scheduleWeekDays),
+        const ListEquality().hash(e?.scheduleHours),
+        e?.loginCount,
+        e?.npsCompleted
       ]);
 
   @override
-  bool isValidKey(Object? o) => o is UserRecord;
+  bool isValidKey(Object? o) => o is UsersRecord;
 }

@@ -15,7 +15,7 @@
       },
       "oauth_client": [
         {
-          "client_id": "586096913586-8jcui3fti79jn0bj0g2fi5ueujq2teo5.apps.googleusercontent.com",
+          "client_id": "586096913586-9s8pojafvgaediodh342rlqsqbqeoia4.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.mycompany.abressanmyai",
@@ -40,10 +40,10 @@
               "client_type": 3
             },
             {
-              "client_id": "586096913586-2ad46o9v247ps5t9kj270rf0klr9kbo0.apps.googleusercontent.com",
+              "client_id": "586096913586-22ro94j1s4471q9s7ucbgfsa5cq8fgqq.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.mycompany.todoapp"
+                "bundle_id": "edu.uri.csc305.f26t1"
               }
             }
           ]
@@ -59,7 +59,7 @@
       },
       "oauth_client": [
         {
-          "client_id": "586096913586-qeeg7e0g8qck0hds0ot4d9q9ce5stpgm.apps.googleusercontent.com",
+          "client_id": "586096913586-7dvtatd9c7p286ibi2g04uqs47mt1op5.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.mycompany.cloudfunctionhello",
@@ -84,10 +84,10 @@
               "client_type": 3
             },
             {
-              "client_id": "586096913586-2ad46o9v247ps5t9kj270rf0klr9kbo0.apps.googleusercontent.com",
+              "client_id": "586096913586-22ro94j1s4471q9s7ucbgfsa5cq8fgqq.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.mycompany.todoapp"
+                "bundle_id": "edu.uri.csc305.f26t1"
               }
             }
           ]
@@ -120,10 +120,10 @@
               "client_type": 3
             },
             {
-              "client_id": "586096913586-2ad46o9v247ps5t9kj270rf0klr9kbo0.apps.googleusercontent.com",
+              "client_id": "586096913586-22ro94j1s4471q9s7ucbgfsa5cq8fgqq.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.mycompany.todoapp"
+                "bundle_id": "edu.uri.csc305.f26t1"
               }
             }
           ]
@@ -156,10 +156,54 @@
               "client_type": 3
             },
             {
-              "client_id": "586096913586-2ad46o9v247ps5t9kj270rf0klr9kbo0.apps.googleusercontent.com",
+              "client_id": "586096913586-22ro94j1s4471q9s7ucbgfsa5cq8fgqq.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.mycompany.todoapp"
+                "bundle_id": "edu.uri.csc305.f26t1"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:586096913586:android:c97a0d60466baa8e6b2dab",
+        "android_client_info": {
+          "package_name": "edu.uri.csc305.f26t1"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "586096913586-pb7lhcqd42vl2ihg1j9jb1go0s81pk6i.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "edu.uri.csc305.f26t1",
+            "certificate_hash": "9bbb3186b2189ef16d8f272bdab59362c395cbb4"
+          }
+        },
+        {
+          "client_id": "586096913586-8idp2l14pv9f6da30aj4ndaurpji000p.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBLj6LxnYkj-STDtwQhyyUSCbJP5fdOk_4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "586096913586-8idp2l14pv9f6da30aj4ndaurpji000p.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "586096913586-22ro94j1s4471q9s7ucbgfsa5cq8fgqq.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "edu.uri.csc305.f26t1"
               }
             }
           ]

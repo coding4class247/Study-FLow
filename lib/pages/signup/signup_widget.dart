@@ -30,6 +30,7 @@ class _SignupWidgetState extends State<SignupWidget> {
     super.initState();
     _model = createModel(context, () => SignupModel());
 
+    logFirebaseEvent('screen_view', parameters: {'screen_name': 'Signup'});
     _model.emailFieldTextController ??= TextEditingController();
     _model.emailFieldFocusNode ??= FocusNode();
 
@@ -38,6 +39,8 @@ class _SignupWidgetState extends State<SignupWidget> {
 
     _model.passwordField2TextController ??= TextEditingController();
     _model.passwordField2FocusNode ??= FocusNode();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override
@@ -359,9 +362,13 @@ class _SignupWidgetState extends State<SignupWidget> {
                                   .secondaryBackground,
                               suffixIcon: InkWell(
                                 onTap: () async {
-                                  safeSetState(() =>
-                                      _model.passwordFieldVisibility =
-                                          !_model.passwordFieldVisibility);
+                                  await ffTogglePasswordVisibility(
+                                    _model.passwordFieldFocusNode,
+                                    _model.passwordFieldTextController,
+                                    () => safeSetState(() =>
+                                        _model.passwordFieldVisibility =
+                                            !_model.passwordFieldVisibility),
+                                  );
                                 },
                                 focusNode: _model
                                     .passwordFieldPasswordVisibilityFocusNode
@@ -490,9 +497,13 @@ class _SignupWidgetState extends State<SignupWidget> {
                                   .secondaryBackground,
                               suffixIcon: InkWell(
                                 onTap: () async {
-                                  safeSetState(() =>
-                                      _model.passwordField2Visibility =
-                                          !_model.passwordField2Visibility);
+                                  await ffTogglePasswordVisibility(
+                                    _model.passwordField2FocusNode,
+                                    _model.passwordField2TextController,
+                                    () => safeSetState(() =>
+                                        _model.passwordField2Visibility =
+                                            !_model.passwordField2Visibility),
+                                  );
                                 },
                                 focusNode: _model
                                     .passwordField2PasswordVisibilityFocusNode

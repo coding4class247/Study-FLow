@@ -10,7 +10,8 @@ Future initFirebase() async {
             projectId: "my-awsome-projext",
             storageBucket: "my-awsome-projext.firebasestorage.app",
             messagingSenderId: "586096913586",
-            appId: "1:586096913586:web:756a1cb30b5173266b2dab"));
+            appId: "1:586096913586:web:756a1cb30b5173266b2dab",
+            measurementId: "G-4C33QYDMSR"));
   } else {
     await Firebase.initializeApp();
   }

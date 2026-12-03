@@ -2,8 +2,12 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>CLIENT_ID</key>
+	<string>586096913586-22ro94j1s4471q9s7ucbgfsa5cq8fgqq.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.586096913586-22ro94j1s4471q9s7ucbgfsa5cq8fgqq</string>
 	<key>ANDROID_CLIENT_ID</key>
-	<string>586096913586-8jcui3fti79jn0bj0g2fi5ueujq2teo5.apps.googleusercontent.com</string>
+	<string>586096913586-7dvtatd9c7p286ibi2g04uqs47mt1op5.apps.googleusercontent.com</string>
 	<key>API_KEY</key>
 	<string>AIzaSyD0R7tS3EuRrO-LbYluwKcgWU8mlkEVi-s</string>
 	<key>GCM_SENDER_ID</key>
@@ -11,7 +15,7 @@
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.mycompany.studyflow</string>
+	<string>edu.uri.csc305.f26t1</string>
 	<key>PROJECT_ID</key>
 	<string>my-awsome-projext</string>
 	<key>STORAGE_BUCKET</key>
@@ -27,7 +31,7 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:586096913586:ios:d1317b89f5cf4ac86b2dab</string>
+	<string>1:586096913586:ios:4082d5e095abdc3f6b2dab</string>
 	<key>DATABASE_URL</key>
 	<string>https://my-awsome-projext.firebaseio.com</string>
 </dict>

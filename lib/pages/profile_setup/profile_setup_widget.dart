@@ -30,6 +30,8 @@ class _ProfileSetupWidgetState extends State<ProfileSetupWidget> {
     super.initState();
     _model = createModel(context, () => ProfileSetupModel());
 
+    logFirebaseEvent('screen_view',
+        parameters: {'screen_name': 'ProfileSetup'});
     _model.nameFieldTextController ??= TextEditingController();
     _model.nameFieldFocusNode ??= FocusNode();
 
@@ -38,6 +40,8 @@ class _ProfileSetupWidgetState extends State<ProfileSetupWidget> {
 
     _model.schoolFieldTextController ??= TextEditingController();
     _model.schoolFieldFocusNode ??= FocusNode();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override
@@ -511,7 +515,8 @@ class _ProfileSetupWidgetState extends State<ProfileSetupWidget> {
                         EdgeInsetsDirectional.fromSTEB(0.0, 32.0, 0.0, 0.0),
                     child: FFButtonWidget(
                       onPressed: () async {
-                        await currentUserReference!.update(createUserRecordData(
+                        await currentUserReference!
+                            .update(createUsersRecordData(
                           displayName: _model.nameFieldTextController.text,
                           majorStudy: _model.majorFieldTextController.text,
                           university: _model.schoolFieldTextController.text,

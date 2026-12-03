@@ -28,6 +28,10 @@ class _ProcessingSyllabiWidgetState extends State<ProcessingSyllabiWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => ProcessingSyllabiModel());
+
+    logFirebaseEvent('screen_view',
+        parameters: {'screen_name': 'ProcessingSyllabi'});
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override

@@ -6,7 +6,6 @@ import 'package:provider/provider.dart';
 import '/auth/base_auth_user_provider.dart';
 
 import '/main.dart';
-import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 
 import '/index.dart';
@@ -71,37 +70,22 @@ class AppStateNotifier extends ChangeNotifier {
   }
 }
 
-GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
+GoRouter createRouter(AppStateNotifier appStateNotifier, [Widget? entryPage]) =>
+    GoRouter(
       initialLocation: '/',
       debugLogDiagnostics: true,
       refreshListenable: appStateNotifier,
       navigatorKey: appNavigatorKey,
-      errorBuilder: (context, state) =>
-          appStateNotifier.loggedIn ? NavBarPage() : SignInWidget(),
+      errorBuilder: (context, state) => appStateNotifier.loggedIn
+          ? entryPage ?? NavBarPage()
+          : SignInWidget(),
       routes: [
         FFRoute(
           name: '_initialize',
           path: '/',
-          builder: (context, _) =>
-              appStateNotifier.loggedIn ? NavBarPage() : SignInWidget(),
-        ),
-        FFRoute(
-          name: TasksWidget.routeName,
-          path: TasksWidget.routePath,
-          builder: (context, params) =>
-              params.isEmpty ? NavBarPage(initialPage: 'Tasks') : TasksWidget(),
-        ),
-        FFRoute(
-          name: SettingWidget.routeName,
-          path: SettingWidget.routePath,
-          builder: (context, params) => params.isEmpty
-              ? NavBarPage(initialPage: 'Setting')
-              : SettingWidget(),
-        ),
-        FFRoute(
-          name: PlannerWidget.routeName,
-          path: PlannerWidget.routePath,
-          builder: (context, params) => PlannerWidget(),
+          builder: (context, _) => appStateNotifier.loggedIn
+              ? entryPage ?? NavBarPage()
+              : SignInWidget(),
         ),
         FFRoute(
           name: ProcessingSyllabiWidget.routeName,
@@ -109,16 +93,24 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           builder: (context, params) => ProcessingSyllabiWidget(),
         ),
         FFRoute(
-          name: CoursesWidget.routeName,
-          path: CoursesWidget.routePath,
-          builder: (context, params) => params.isEmpty
-              ? NavBarPage(initialPage: 'Courses')
-              : CoursesWidget(),
-        ),
-        FFRoute(
           name: ProfileSetupWidget.routeName,
           path: ProfileSetupWidget.routePath,
           builder: (context, params) => ProfileSetupWidget(),
+        ),
+        FFRoute(
+          name: ForgotPasswordWidget.routeName,
+          path: ForgotPasswordWidget.routePath,
+          builder: (context, params) => ForgotPasswordWidget(),
+        ),
+        FFRoute(
+          name: AddTaskWidget.routeName,
+          path: AddTaskWidget.routePath,
+          builder: (context, params) => AddTaskWidget(),
+        ),
+        FFRoute(
+          name: ABTestReviewWidget.routeName,
+          path: ABTestReviewWidget.routePath,
+          builder: (context, params) => ABTestReviewWidget(),
         ),
         FFRoute(
           name: SignupWidget.routeName,
@@ -131,14 +123,39 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           builder: (context, params) => SignInWidget(),
         ),
         FFRoute(
+          name: AddCourseWidget.routeName,
+          path: AddCourseWidget.routePath,
+          builder: (context, params) => AddCourseWidget(),
+        ),
+        FFRoute(
+          name: SettingWidget.routeName,
+          path: SettingWidget.routePath,
+          builder: (context, params) => params.isEmpty
+              ? NavBarPage(initialPage: 'Setting')
+              : SettingWidget(),
+        ),
+        FFRoute(
+          name: ProfileSettingsWidget.routeName,
+          path: ProfileSettingsWidget.routePath,
+          builder: (context, params) => ProfileSettingsWidget(),
+        ),
+        FFRoute(
           name: CaptureUploadWidget.routeName,
           path: CaptureUploadWidget.routePath,
           builder: (context, params) => CaptureUploadWidget(),
         ),
         FFRoute(
-          name: ForgotPasswordWidget.routeName,
-          path: ForgotPasswordWidget.routePath,
-          builder: (context, params) => ForgotPasswordWidget(),
+          name: TasksWidget.routeName,
+          path: TasksWidget.routePath,
+          builder: (context, params) =>
+              params.isEmpty ? NavBarPage(initialPage: 'Tasks') : TasksWidget(),
+        ),
+        FFRoute(
+          name: CoursesWidget.routeName,
+          path: CoursesWidget.routePath,
+          builder: (context, params) => params.isEmpty
+              ? NavBarPage(initialPage: 'Courses')
+              : CoursesWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );
@@ -323,15 +340,11 @@ class FFRoute {
                 )
               : builder(context, ffParams);
           final child = appStateNotifier.loading
-              ? Center(
-                  child: SizedBox(
-                    width: 50.0,
-                    height: 50.0,
-                    child: CircularProgressIndicator(
-                      valueColor: AlwaysStoppedAnimation<Color>(
-                        FlutterFlowTheme.of(context).primary,
-                      ),
-                    ),
+              ? Container(
+                  color: Colors.transparent,
+                  child: Image.asset(
+                    'assets/images/SF.png',
+                    fit: BoxFit.fill,
                   ),
                 )
               : page;

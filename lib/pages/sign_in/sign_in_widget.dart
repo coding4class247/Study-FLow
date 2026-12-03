@@ -1,4 +1,5 @@
 import '/auth/firebase_auth/auth_util.dart';
+import '/backend/backend.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -30,11 +31,14 @@ class _SignInWidgetState extends State<SignInWidget> {
     super.initState();
     _model = createModel(context, () => SignInModel());
 
+    logFirebaseEvent('screen_view', parameters: {'screen_name': 'SignIn'});
     _model.emailFieldTextController ??= TextEditingController();
     _model.emailFieldFocusNode ??= FocusNode();
 
     _model.passwordFieldTextController ??= TextEditingController();
     _model.passwordFieldFocusNode ??= FocusNode();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
   }
 
   @override
@@ -99,6 +103,7 @@ class _SignInWidgetState extends State<SignInWidget> {
                         padding: EdgeInsetsDirectional.fromSTEB(
                             0.0, 48.0, 0.0, 24.0),
                         child: Text(
+                          key: ValueKey('Text_wan6'),
                           'Sign in',
                           style:
                               FlutterFlowTheme.of(context).bodyMedium.override(
@@ -142,6 +147,7 @@ class _SignInWidgetState extends State<SignInWidget> {
                       Container(
                         width: 200.0,
                         child: TextFormField(
+                          key: ValueKey('emailField_861g'),
                           controller: _model.emailFieldTextController,
                           focusNode: _model.emailFieldFocusNode,
                           autofocus: false,
@@ -274,6 +280,7 @@ class _SignInWidgetState extends State<SignInWidget> {
                       Container(
                         width: 200.0,
                         child: TextFormField(
+                          key: ValueKey('passwordField_axoi'),
                           controller: _model.passwordFieldTextController,
                           focusNode: _model.passwordFieldFocusNode,
                           autofocus: false,
@@ -353,9 +360,13 @@ class _SignInWidgetState extends State<SignInWidget> {
                                 .secondaryBackground,
                             suffixIcon: InkWell(
                               onTap: () async {
-                                safeSetState(() =>
-                                    _model.passwordFieldVisibility =
-                                        !_model.passwordFieldVisibility);
+                                await ffTogglePasswordVisibility(
+                                  _model.passwordFieldFocusNode,
+                                  _model.passwordFieldTextController,
+                                  () => safeSetState(() =>
+                                      _model.passwordFieldVisibility =
+                                          !_model.passwordFieldVisibility),
+                                );
                               },
                               focusNode: _model
                                   .passwordFieldPasswordVisibilityFocusNode
@@ -430,6 +441,7 @@ class _SignInWidgetState extends State<SignInWidget> {
                         ),
                       ),
                       FFButtonWidget(
+                        key: ValueKey('signInButton_uojz'),
                         onPressed: () async {
                           GoRouter.of(context).prepareAuthEvent();
 
@@ -441,6 +453,14 @@ class _SignInWidgetState extends State<SignInWidget> {
                           if (user == null) {
                             return;
                           }
+
+                          await currentUserReference!.update({
+                            ...mapToFirestore(
+                              {
+                                'login_count': FieldValue.increment(1),
+                              },
+                            ),
+                          });
 
                           context.pushNamedAuth(
                               CoursesWidget.routeName, context.mounted);
@@ -515,6 +535,14 @@ class _SignInWidgetState extends State<SignInWidget> {
                           if (user == null) {
                             return;
                           }
+
+                          await currentUserReference!.update({
+                            ...mapToFirestore(
+                              {
+                                'login_count': FieldValue.increment(1),
+                              },
+                            ),
+                          });
 
                           context.goNamedAuth(
                               CoursesWidget.routeName, context.mounted);
