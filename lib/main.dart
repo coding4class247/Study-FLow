@@ -158,8 +158,8 @@ class _NavBarPageState extends State<NavBarPage> {
   @override
   Widget build(BuildContext context) {
     final tabs = {
-      'Tasks': TasksWidget(),
       'Courses': CoursesWidget(),
+      'Tasks': TasksWidget(),
       'Setting': SettingWidget(),
     };
     final currentIndex = tabs.keys.toList().indexOf(_currentPageName);
@@ -182,18 +182,18 @@ class _NavBarPageState extends State<NavBarPage> {
         items: <BottomNavigationBarItem>[
           BottomNavigationBarItem(
             icon: Icon(
-              Icons.home,
-              size: 24.0,
-            ),
-            label: 'Home',
-            tooltip: '',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(
               Icons.menu_book,
               size: 24.0,
             ),
             label: 'Courses',
+            tooltip: '',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(
+              Icons.task_alt,
+              size: 24.0,
+            ),
+            label: 'Tasks',
             tooltip: '',
           ),
           BottomNavigationBarItem(
