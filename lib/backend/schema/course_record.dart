@@ -72,9 +72,14 @@ class CourseRecord extends FirestoreRecord {
   bool hasScheduledWeekDays() => _scheduledWeekDays != null;
 
   // "scheduledHours" field.
-  List<int>? _scheduledHours;
-  List<int> get scheduledHours => _scheduledHours ?? const [];
+  DateTime? _scheduledHours;
+  DateTime? get scheduledHours => _scheduledHours;
   bool hasScheduledHours() => _scheduledHours != null;
+
+  // "syllabusUrl" field.
+  String? _syllabusUrl;
+  String get syllabusUrl => _syllabusUrl ?? '';
+  bool hasSyllabusUrl() => _syllabusUrl != null;
 
   void _initializeFields() {
     _name = snapshotData['name'] as String?;
@@ -88,7 +93,8 @@ class CourseRecord extends FirestoreRecord {
     _active = snapshotData['active'] as bool?;
     _semester = snapshotData['semester'] as String?;
     _scheduledWeekDays = getDataList(snapshotData['scheduledWeekDays']);
-    _scheduledHours = getDataList(snapshotData['scheduledHours']);
+    _scheduledHours = snapshotData['scheduledHours'] as DateTime?;
+    _syllabusUrl = snapshotData['syllabusUrl'] as String?;
   }
 
   static CollectionReference get collection =>
@@ -133,6 +139,8 @@ Map<String, dynamic> createCourseRecordData({
   Color? color,
   bool? active,
   String? semester,
+  DateTime? scheduledHours,
+  String? syllabusUrl,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -145,6 +153,8 @@ Map<String, dynamic> createCourseRecordData({
       'color': color,
       'active': active,
       'semester': semester,
+      'scheduledHours': scheduledHours,
+      'syllabusUrl': syllabusUrl,
     }.withoutNulls,
   );
 
@@ -168,7 +178,8 @@ class CourseRecordDocumentEquality implements Equality<CourseRecord> {
         e1?.active == e2?.active &&
         e1?.semester == e2?.semester &&
         listEquality.equals(e1?.scheduledWeekDays, e2?.scheduledWeekDays) &&
-        listEquality.equals(e1?.scheduledHours, e2?.scheduledHours);
+        e1?.scheduledHours == e2?.scheduledHours &&
+        e1?.syllabusUrl == e2?.syllabusUrl;
   }
 
   @override
@@ -184,7 +195,8 @@ class CourseRecordDocumentEquality implements Equality<CourseRecord> {
         e?.active,
         e?.semester,
         const ListEquality().hash(e?.scheduledWeekDays),
-        const ListEquality().hash(e?.scheduledHours)
+        e?.scheduledHours,
+        e?.syllabusUrl
       ]);
 
   @override

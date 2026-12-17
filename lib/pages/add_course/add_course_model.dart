@@ -1,5 +1,6 @@
 import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/flutter_flow/form_field_controller.dart';
 import '/index.dart';
 import 'add_course_widget.dart' show AddCourseWidget;
 import 'package:flutter/material.dart';
@@ -54,6 +55,10 @@ class AddCourseModel extends FlutterFlowModel<AddCourseWidget> {
   TextEditingController? descriptionFieldTextController;
   String? Function(BuildContext, String?)?
       descriptionFieldTextControllerValidator;
+  // State field(s) for days widget.
+  FormFieldController<List<String>>? daysValueController;
+  List<String>? get daysValues => daysValueController?.value;
+  set daysValues(List<String>? val) => daysValueController?.value = val;
   DateTime? datePicked;
   Color? colorPicked;
   // Stores action output result for [Backend Call - Create Document] action in Container widget.

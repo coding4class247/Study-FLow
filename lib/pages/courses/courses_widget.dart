@@ -260,10 +260,30 @@ class _CoursesWidgetState extends State<CoursesWidget> {
                           itemBuilder: (context, listViewIndex) {
                             final listViewCourseRecord =
                                 listViewCourseRecordList[listViewIndex];
-                            return CourseWidget(
-                              key: Key(
-                                  'Keyuzs_${listViewIndex}_of_${listViewCourseRecordList.length}'),
-                              course: listViewCourseRecord,
+                            return InkWell(
+                              splashColor: Colors.transparent,
+                              focusColor: Colors.transparent,
+                              hoverColor: Colors.transparent,
+                              highlightColor: Colors.transparent,
+                              onTap: () async {
+                                context.pushNamed(
+                                  CourseDetailsWidget.routeName,
+                                  queryParameters: {
+                                    'courseDoc': serializeParam(
+                                      listViewCourseRecord,
+                                      ParamType.Document,
+                                    ),
+                                  }.withoutNulls,
+                                  extra: <String, dynamic>{
+                                    'courseDoc': listViewCourseRecord,
+                                  },
+                                );
+                              },
+                              child: CourseWidget(
+                                key: Key(
+                                    'Keyuzs_${listViewIndex}_of_${listViewCourseRecordList.length}'),
+                                course: listViewCourseRecord,
+                              ),
                             );
                           },
                         );
