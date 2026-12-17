@@ -49,7 +49,10 @@ class _CourseWidgetState extends State<CourseWidget> {
       width: double.infinity,
       height: 75.0,
       decoration: BoxDecoration(
-        color: Color(0xFFE0EBDD),
+        color: valueOrDefault<Color>(
+          widget.course?.color,
+          FlutterFlowTheme.of(context).accent1,
+        ),
         borderRadius: BorderRadius.circular(16.0),
       ),
       child: Padding(

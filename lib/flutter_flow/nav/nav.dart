@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import '/backend/backend.dart';
 
 import '/auth/base_auth_user_provider.dart';
 
@@ -123,11 +124,6 @@ GoRouter createRouter(AppStateNotifier appStateNotifier, [Widget? entryPage]) =>
           builder: (context, params) => SignInWidget(),
         ),
         FFRoute(
-          name: AddCourseWidget.routeName,
-          path: AddCourseWidget.routePath,
-          builder: (context, params) => AddCourseWidget(),
-        ),
-        FFRoute(
           name: SettingWidget.routeName,
           path: SettingWidget.routePath,
           builder: (context, params) => params.isEmpty
@@ -145,6 +141,11 @@ GoRouter createRouter(AppStateNotifier appStateNotifier, [Widget? entryPage]) =>
           builder: (context, params) => CaptureUploadWidget(),
         ),
         FFRoute(
+          name: AddCourseWidget.routeName,
+          path: AddCourseWidget.routePath,
+          builder: (context, params) => AddCourseWidget(),
+        ),
+        FFRoute(
           name: TasksWidget.routeName,
           path: TasksWidget.routePath,
           builder: (context, params) =>
@@ -156,6 +157,19 @@ GoRouter createRouter(AppStateNotifier appStateNotifier, [Widget? entryPage]) =>
           builder: (context, params) => params.isEmpty
               ? NavBarPage(initialPage: 'Courses')
               : CoursesWidget(),
+        ),
+        FFRoute(
+          name: CourseDetailsWidget.routeName,
+          path: CourseDetailsWidget.routePath,
+          asyncParams: {
+            'courseDoc': getDoc(['Course'], CourseRecord.fromSnapshot),
+          },
+          builder: (context, params) => CourseDetailsWidget(
+            courseDoc: params.getParam(
+              'courseDoc',
+              ParamType.Document,
+            ),
+          ),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
     );

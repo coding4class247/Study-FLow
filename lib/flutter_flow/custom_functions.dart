@@ -6,3 +6,4 @@ export '/custom_code/functions/days_from_now.dart';
 export '/custom_code/functions/nps_category.dart';
 export '/custom_code/functions/nps_score_from_text.dart';
 export '/custom_code/functions/extract_file_name.dart';
+export '/custom_code/functions/format_days.dart';

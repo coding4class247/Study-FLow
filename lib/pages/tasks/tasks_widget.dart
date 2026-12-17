@@ -939,6 +939,8 @@ class _TasksWidgetState extends State<TasksWidget> {
                                                                         .bodyMedium
                                                                         .fontStyle,
                                                                   ),
+                                                                  color: Colors
+                                                                      .black,
                                                                   fontSize:
                                                                       15.0,
                                                                   letterSpacing:
@@ -1347,6 +1349,8 @@ class _TasksWidgetState extends State<TasksWidget> {
                                                                         .bodyMedium
                                                                         .fontStyle,
                                                                   ),
+                                                                  color: Colors
+                                                                      .black,
                                                                   fontSize:
                                                                       15.0,
                                                                   letterSpacing:

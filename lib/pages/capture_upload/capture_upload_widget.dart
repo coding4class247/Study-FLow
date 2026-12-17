@@ -1,3 +1,4 @@
+import '/backend/backend.dart';
 import '/backend/firebase_storage/storage.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
@@ -623,6 +624,13 @@ class _CaptureUploadWidgetState extends State<CaptureUploadWidget> {
                     child: FFButtonWidget(
                       onPressed: () async {
                         context.pushNamed(ProcessingSyllabiWidget.routeName);
+
+                        await CourseRecord.collection
+                            .doc()
+                            .set(createCourseRecordData(
+                              syllabusUrl:
+                                  _model.uploadedFileUrl_captureSetupFile,
+                            ));
                       },
                       text: 'Continue',
                       options: FFButtonOptions(

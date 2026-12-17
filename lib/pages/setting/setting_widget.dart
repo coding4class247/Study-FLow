@@ -453,7 +453,7 @@ class _SettingWidgetState extends State<SettingWidget> {
                         ),
                       ),
                       Text(
-                        'Studywise · Version 1.0',
+                        'StudyFlow · Version 1.0',
                         textAlign: TextAlign.center,
                         style: FlutterFlowTheme.of(context).bodyMedium.override(
                               font: GoogleFonts.inter(
